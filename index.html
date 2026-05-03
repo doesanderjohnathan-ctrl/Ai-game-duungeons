@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Dungeon Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚔️ Infinite Dungeon Explorer</h1>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-label">Floor:</span>
+                    <span class="stat-value" id="floorLevel">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">❤️</span>
+                    <span class="stat-value" id="health">100/100</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Enemies:</span>
+                    <span class="stat-value" id="enemyCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <button id="upBtn" class="btn btn-direction">↑</button>
+            <div class="row">
+                <button id="leftBtn" class="btn btn-direction">←</button>
+                <button id="downBtn" class="btn btn-direction">↓</button>
+                <button id="rightBtn" class="btn btn-direction">→</button>
+            </div>
+            <div class="row">
+                <button id="attackBtn" class="btn btn-action">⚔️ Attack</button>
+                <button id="pickupBtn" class="btn btn-action">📦 Pickup</button>
+            </div>
+            <div class="row">
+                <button id="inventoryBtn" class="btn btn-action">🎒 Inventory</button>
+                <button id="craftBtn" class="btn btn-action">🔨 Craft</button>
+            </div>
+            <button id="nextFloorBtn" class="btn btn-action btn-wide">📍 Next Floor</button>
+        </div>
+
+        <div class="info">
+            <p id="message">Welcome to the Infinite Dungeon! Defeat enemies and collect loot.</p>
+        </div>
+    </div>
+
+    <!-- Inventory Modal -->
+    <div id="inventoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeInventory">&times;</span>
+            <h2>🎒 Inventory</h2>
+            <div class="inventory-section">
+                <h3>Equipment</h3>
+                <div id="equipment" class="equipment-grid">
+                    <div class="equipment-slot">
+                        <label>Weapon</label>
+                        <div id="weaponSlot" class="slot">None</div>
+                    </div>
+                    <div class="equipment-slot">
+                        <label>Armor</label>
+                        <div id="armorSlot" class="slot">None</div>
+                    </div>
+                </div>
+            </div>
+            <div class="inventory-section">
+                <h3>Resources</h3>
+                <div id="inventory" class="inventory-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crafting Modal -->
+    <div id="craftingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeCrafting">&times;</span>
+            <h2>🔨 Crafting</h2>
+            <div id="recipes" class="recipes-grid"></div>
+        </div>
+    </div>
+
+    <!-- Loot Modal -->
+    <div id="lootModal" class="modal">
+        <div class="modal-content">
+            <h2>💀 Loot Dropped!</h2>
+            <div id="lootList" class="loot-list"></div>
+            <button id="collectLootBtn" class="btn">Collect All</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
